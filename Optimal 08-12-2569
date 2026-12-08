@@ -1,0 +1,508 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/jaratarayar-art/recommendation-system/blob/main/Optimal%2008-12-2569\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#Example\n",
+        "from scipy.optimize import linprog\n",
+        "\n",
+        "c = [4, 3]  # Minimize 4*x1 + 3*x2\n",
+        "\n",
+        "A_ub = [\n",
+        "    [-2, -1],  # -2*x1 - x2 <= -8\n",
+        "    [-1, -2],  # -x1 - 2*x2 <= -10\n",
+        "]\n",
+        "\n",
+        "b_ub = [-8, -10]\n",
+        "bounds = [(0, None), (0, None)]  # x1, x2 >= 0\n",
+        "\n",
+        "result = linprog(c, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method=\"highs\")\n",
+        "\n",
+        "if result.success:\n",
+        "    x1, x2 = result.x\n",
+        "    print(f\"x1 = {x1:g}\")\n",
+        "    print(f\"x2 = {x2:g}\")\n",
+        "    print(f\"Minimum cost = {result.fun:g}\")\n",
+        "else:\n",
+        "    raise SystemExit(result.message)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "BYEz6gi8UXUf",
+        "outputId": "48ba5dc8-01c6-4053-8c80-165ed668d737"
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "x1 = 2\n",
+            "x2 = 4\n",
+            "Minimum cost = 20\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#1\n",
+        "from scipy.optimize import linprog\n",
+        "\n",
+        "c = [3,4]  # Minimize 3*x1 + 4*x2\n",
+        "\n",
+        "A_ub = [\n",
+        "    [-1, -1],  # -x1 - x2 <= -6\n",
+        "    [-2, -1],  # -2*x1 - x2 <= -8\n",
+        "]\n",
+        "\n",
+        "b_ub = [-6, -8]\n",
+        "bounds = [(0, None), (0, None)]  # x1, x2 >= 0\n",
+        "\n",
+        "result = linprog(c, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method=\"highs\")\n",
+        "\n",
+        "if result.success:\n",
+        "    x1, x2 = result.x\n",
+        "    print(f\"x1 = {x1:g}\")\n",
+        "    print(f\"x2 = {x2:g}\")\n",
+        "    print(f\"Minimum cost = {result.fun:g}\")\n",
+        "else:\n",
+        "    raise SystemExit(result.message)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "LecudtVXWgyD",
+        "outputId": "b4a46aea-3261-42ed-f680-d60576549931"
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "x1 = 6\n",
+            "x2 = 0\n",
+            "Minimum cost = 18\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#2\n",
+        "from scipy.optimize import linprog\n",
+        "\n",
+        "c = [3, 2]  # Minimize 3*x1 + 2*x2\n",
+        "\n",
+        "A_ub = [\n",
+        "    [-1, -2], # -x1 -2*x2 <= -7\n",
+        "    [2, -1],  # 2*x1 - x2 <= 6\n",
+        "]\n",
+        "\n",
+        "b_ub = [-7, 6]\n",
+        "bounds = [(0, None), (0, None)]  # x1, x2 >= 0\n",
+        "\n",
+        "result = linprog(c, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method=\"highs\")\n",
+        "\n",
+        "if result.success:\n",
+        "    x1, x2 = result.x\n",
+        "    print(f\"x1 = {x1:g}\")\n",
+        "    print(f\"x2 = {x2:g}\")\n",
+        "    print(f\"Minimum cost = {result.fun:g}\")\n",
+        "else:\n",
+        "    raise SystemExit(result.message)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "gAAnY3BOXV3L",
+        "outputId": "18858a4b-4172-476f-9004-66a47a635060"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "x1 = 0\n",
+            "x2 = 3.5\n",
+            "Minimum cost = 7\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#3\n",
+        "from scipy.optimize import linprog\n",
+        "\n",
+        "c = [-5, -4]  # Minimize -5*x1 - 4*x2\n",
+        "\n",
+        "A_ub = [\n",
+        "    [2, 1], # 2*x1 + x2 <= 10\n",
+        "    [1, 2],  # x1 +2* x2 <= 8\n",
+        "]\n",
+        "\n",
+        "b_ub = [10, 8]\n",
+        "bounds = [(0, None), (0, None)]  # x1, x2 >= 0\n",
+        "\n",
+        "result = linprog(c, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method=\"highs\")\n",
+        "\n",
+        "if result.success:\n",
+        "    x1, x2 = result.x\n",
+        "    print(f\"x1 = {x1:g}\")\n",
+        "    print(f\"x2 = {x2:g}\")\n",
+        "    print(f\"Minimum cost = {result.fun:g}\")\n",
+        "else:\n",
+        "    raise SystemExit(result.message)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "aDvHGBheYXjY",
+        "outputId": "72ed5e19-317a-4423-d8e9-7e87f1952c1a"
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "x1 = 4\n",
+            "x2 = 2\n",
+            "Minimum cost = -28\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#4\n",
+        "from scipy.optimize import linprog\n",
+        "\n",
+        "c = [-6, -5]  # Minimize -6*x1 - 5*x2\n",
+        "\n",
+        "A_ub = [\n",
+        "    [2, 3], # 2*x1 + 3*x2 <= 12\n",
+        "    [1, 1],  # x1 +x2 <= 4\n",
+        "]\n",
+        "\n",
+        "b_ub = [12, 4]\n",
+        "bounds = [(0, None), (0, None)]  # x1, x2 >= 0\n",
+        "\n",
+        "result = linprog(c, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method=\"highs\")\n",
+        "\n",
+        "if result.success:\n",
+        "    x1, x2 = result.x\n",
+        "    print(f\"x1 = {x1:g}\")\n",
+        "    print(f\"x2 = {x2:g}\")\n",
+        "    print(f\"Minimum cost = {result.fun:g}\")\n",
+        "else:\n",
+        "    raise SystemExit(result.message)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "glf69fN4ZMyJ",
+        "outputId": "4292181b-a833-4cbb-a31d-e0cf7ae7968c"
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "x1 = 4\n",
+            "x2 = 0\n",
+            "Minimum cost = -24\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#5\n",
+        "from scipy.optimize import linprog\n",
+        "\n",
+        "c = [-40, -30]  # Minimize -6*x1 - 5*x2\n",
+        "\n",
+        "A_ub = [\n",
+        "    [2, 1], # 2*x1 + x2 <= 100\n",
+        "    [1, 2],  # x1 +2*x2 <= 80\n",
+        "]\n",
+        "\n",
+        "b_ub = [100, 80]\n",
+        "bounds = [(0, None), (0, None)]  # x1, x2 >= 0\n",
+        "\n",
+        "result = linprog(c, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method=\"highs\")\n",
+        "\n",
+        "if result.success:\n",
+        "    x1, x2 = result.x\n",
+        "    print(f\"x1 = {x1:g}\")\n",
+        "    print(f\"x2 = {x2:g}\")\n",
+        "    print(f\"Minimum cost = {result.fun:g}\")\n",
+        "else:\n",
+        "    raise SystemExit(result.message)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "oCThyDqNasTo",
+        "outputId": "fe7e5d4e-81ef-4cdf-aa88-6e9a46099e01"
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "x1 = 40\n",
+            "x2 = 20\n",
+            "Minimum cost = -2200\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#6\n",
+        "from scipy.optimize import linprog\n",
+        "\n",
+        "c = [12,20,15]  # Minimize 12A+20B+15C\n",
+        "\n",
+        "A_ub = [\n",
+        "    [-0.1, -0.35, -0.2], # -0.1A-0.35B-0.2C <= -20\n",
+        "    [0.12, 0.06 , 0.08],  # 0.12A+0.06B+0.08C <=10\n",
+        "]\n",
+        "\n",
+        "b_ub = [-20, 10]\n",
+        "\n",
+        "A_eq =[[1,1,1]] #A+B+C =100\n",
+        "\n",
+        "b_eq = [100]\n",
+        "\n",
+        "bounds = [(0, None), (0, None), (0, None)]  # A,B,C >= 0\n",
+        "\n",
+        "result = linprog(c, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method=\"highs\")\n",
+        "\n",
+        "if result.success:\n",
+        "    x1, x2, x3 = result.x\n",
+        "    print(f\"x1 = {x1:g}\")\n",
+        "    print(f\"x2 = {x2:g}\")\n",
+        "    print(f\"x3 = {x3:g}\")\n",
+        "    print(f\"Minimum cost = {result.fun:g}\")\n",
+        "else:\n",
+        "    raise SystemExit(result.message)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "9y-xMm7wbTPA",
+        "outputId": "28a2adc2-271a-4db1-ea5f-c5e91f26ef66"
+      },
+      "execution_count": 10,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "x1 = 0\n",
+            "x2 = -0\n",
+            "x3 = 100\n",
+            "Minimum cost = 1500\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#7\n",
+        "from scipy.optimize import linprog\n",
+        "\n",
+        "c = [4,6,8,5,3,7]  # Minimize 4x1 +6x2+8x3 + 5x4 + 3x5+7x6\n",
+        "\n",
+        "A_eq = [\n",
+        "    [1,0,0,1,0,0],\n",
+        "    [0,1,0,0,1,0],\n",
+        "    [0,0,1,0,0,1],\n",
+        "    [1,1,1,0,0,0],\n",
+        "    [0,0,0,1,1,1],\n",
+        "]\n",
+        "\n",
+        "b_eq = [30, 35,35,40,60]\n",
+        "\n",
+        "bounds = [(0, None), (0, None), (0, None),(0, None), (0, None), (0, None)]\n",
+        "\n",
+        "result = linprog(c, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method=\"highs\")\n",
+        "\n",
+        "if result.success:\n",
+        "    x1, x2, x3,x4,x5,x6 = result.x\n",
+        "    print(f\"x1 = {x1:g}\")\n",
+        "    print(f\"x2 = {x2:g}\")\n",
+        "    print(f\"x3 = {x3:g}\")\n",
+        "    print(f\"x4 = {x4:g}\")\n",
+        "    print(f\"x5 = {x5:g}\")\n",
+        "    print(f\"x6 = {x6:g}\")\n",
+        "    print(f\"Minimum cost = {result.fun:g}\")\n",
+        "else:\n",
+        "    raise SystemExit(result.message)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "N3SXBgb0etr7",
+        "outputId": "f75d786b-8573-408a-cf7b-9240068d8fd0"
+      },
+      "execution_count": 16,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "x1 = 30\n",
+            "x2 = 0\n",
+            "x3 = 10\n",
+            "x4 = 0\n",
+            "x5 = 35\n",
+            "x6 = 25\n",
+            "Minimum cost = 480\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#8\n",
+        "from scipy.optimize import linprog\n",
+        "\n",
+        "c = [1,1]\n",
+        "\n",
+        "A_ub = [\n",
+        "    [-3,-1],\n",
+        "    [1, 3],\n",
+        "    [3,-2],\n",
+        "]\n",
+        "\n",
+        "b_ub = [-8,10,2]\n",
+        "bounds = [(0, None), (0, None)]  # x1, x2 >= 0\n",
+        "\n",
+        "result = linprog(c, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method=\"highs\")\n",
+        "\n",
+        "if result.success:\n",
+        "    x1, x2 = result.x\n",
+        "    print(f\"x1 = {x1:g}\")\n",
+        "    print(f\"x2 = {x2:g}\")\n",
+        "    print(f\"Minimum cost = {result.fun:g}\")\n",
+        "else:\n",
+        "    raise SystemExit(result.message)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "TMBrjJYNg4_e",
+        "outputId": "bcbce9c0-c598-4aa7-d68a-34dee313fe09"
+      },
+      "execution_count": 13,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "x1 = 2\n",
+            "x2 = 2\n",
+            "Minimum cost = 4\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#9\n",
+        "from scipy.optimize import linprog\n",
+        "\n",
+        "c = [-4,-5]\n",
+        "\n",
+        "A_ub = [\n",
+        "    [1,2],\n",
+        "    [2, 1],\n",
+        "    [1,-1],\n",
+        "]\n",
+        "\n",
+        "b_ub = [12,8,2]\n",
+        "bounds = [(0, None), (0, None)]  # x1, x2 >= 0\n",
+        "\n",
+        "result = linprog(c, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method=\"highs\")\n",
+        "\n",
+        "if result.success:\n",
+        "    x1, x2 = result.x\n",
+        "    print(f\"x1 = {x1:g}\")\n",
+        "    print(f\"x2 = {x2:g}\")\n",
+        "    print(f\"Minimum cost = {result.fun:g}\")\n",
+        "else:\n",
+        "    raise SystemExit(result.message)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "EFwyuWXuimxu",
+        "outputId": "83385539-d272-46a2-90f3-931451b18101"
+      },
+      "execution_count": 17,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "x1 = 1.33333\n",
+            "x2 = 5.33333\n",
+            "Minimum cost = -32\n"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "colab": {
+      "name": "ยินดีต้อนรับสู่ Colab",
+      "provenance": [],
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "display_name": "Python 3",
+      "name": "python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 0
+}
